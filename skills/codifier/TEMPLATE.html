@@ -94,7 +94,7 @@ const COLOR = { principle: "#7c3aed", convention: "#2f6fd6", choice: "#8a8c92" }
 // In-degree is granularity: following incoming edges deep would make a principle
 // light the whole graph. Outgoing edges do not grow with granularity.
 const HOPS_OUT = 3, HOPS_IN = 1;
-const CARD_W = 210, GAP_X = 50, GAP_Y = 150, GAP_COMPONENT = 140;
+const CARD_W = 210, GAP_X = 50, GAP_Y = 80, GAP_COMPONENT = 140;
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const canvas = document.querySelector(".canvas");
@@ -142,6 +142,15 @@ const byId = (p, q) => p < q ? -1 : p > q ? 1 : 0;
 const linked = ARTICLES.map(a => a.id).filter(id => refsIn(id).length || dependentsOf(id).length).sort(byId);
 const loose = ARTICLES.map(a => a.id).filter(id => !linked.includes(id)).sort(byId);
 
+// Each level starts below the tallest card of the level above, across all
+// components, so a long statement never runs into the next level.
+const levelTop = [0];
+{
+  const tallest = [];
+  for (const id of linked) tallest[depth[id]] = Math.max(tallest[depth[id]] || 0, size(id).h);
+  for (let d = 1; d < tallest.length; d++) levelTop[d] = levelTop[d - 1] + (tallest[d - 1] || 0) + GAP_Y;
+}
+
 function components(ids) {
   const seen = new Set(), out = [];
   for (const id of ids) {
@@ -186,7 +195,7 @@ function layoutComponent(comp) {
     }
   }
   const xs = comp.map(id => X[id]), x0 = Math.min(...xs);
-  comp.forEach(id => place(id, X[id] - x0, depth[id] * GAP_Y));
+  comp.forEach(id => place(id, X[id] - x0, levelTop[depth[id]]));
   return Math.max(...xs) - x0 + CARD_W;
 }
 
