@@ -1,0 +1,536 @@
+- id: collect-without-asking
+  statement: 範囲が決まったら誰にも問わず最後まで集める
+  timecode: '2026-09-10T14:58:47+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - scan-range-is-named
+    - four-signs
+    implementation:
+    - commit: c580608
+      shows: 導入
+    - file: skills/codifier-collect/SKILL.md
+
+- id: collected-unit-is-article
+  statement: 集める単位は article とし、捨てた案を持つものを decision、持たないものを definition とする
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: choice
+  grounds:
+    references: []
+    implementation:
+    - commit: 31a9a01
+      shows: decision を article の下位に置く
+    - commit: 617a3e3
+      shows: sign の呼び名を article に揃えて止まる
+    - file: skills/codifier-collect/SKILL.md
+  overturned:
+  - field: statement
+    text: 集める単位は decision とする
+    timecode: '2026-09-03T14:12:11+09:00'
+  - field: statement
+    text: sign と definition を二つの入口として並べる
+    timecode: '2026-09-08T11:30:40+09:00'
+
+- id: counts-split-by-entry
+  statement: 件数は入口ごとに分けて返し、合計の一つにしない
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - two-entries
+    implementation:
+    - commit: 75d416c
+      shows: 導入
+    - file: skills/codifier-collect/SKILL.md
+
+- id: crossing-granularity-is-allowed
+  statement: 粒度をまたぐ参照を拒まない
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - three-granularities
+    implementation:
+    - commit: c580608
+      shows: graph に導入
+    - commit: b579155
+      shows: codifier へ移る
+    - file: skills/codifier/SKILL.md
+
+- id: cycle-stops-the-run
+  statement: 参照に循環があれば報告して何も書かない
+  timecode: '2026-09-03T14:12:11+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - single-writer
+    implementation:
+    - commit: c580608
+      shows: codifier と graph の両方に同じ規則
+    - commit: b579155
+      shows: graph から codifier へ移る
+    - file: skills/codifier/SKILL.md
+
+- id: four-signs
+  statement: 履歴の徴候は repetition・convergence・reversion・stillness の四つで、五つ目を足さない
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: convention
+  rationale:
+  - 自発的な収集と見送りの報告は、この四つの有無だけを判断にする。
+  grounds:
+    references:
+    - two-entries
+    implementation:
+    - commit: c580608
+      shows: 四つの徴候
+    - commit: 75d416c
+      shows: 五つ目を足さないと明記
+    - file: skills/codifier-collect/SKILL.md
+
+- id: granularity-from-in-degree
+  statement: 粒度は被参照数から数え、誰も宣言しない
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: principle
+  rationale:
+  - 閾値、三段、不可逆、近傍の上限、命名の昇格がすべて被参照数を前提にする。
+  - 数えれば誰でも同じ答えになるので、粒度をめぐる議論が起きない。
+  grounds:
+    references: []
+    implementation:
+    - commit: c580608
+      shows: escalate に導入
+    - commit: b579155
+      shows: codifier へ移る
+    - file: skills/codifier/SKILL.md
+
+- id: granularity-only-goes-up
+  statement: 粒度は上がるだけで下げない
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - granularity-from-in-degree
+    implementation:
+    - commit: c580608
+      shows: 導入
+    - file: skills/codifier/SKILL.md
+
+- id: key-granularity
+  statement: '`granularity` は条項の粒度の欄'
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - name-articles-yaml
+    - three-granularities
+    implementation:
+    - commit: 58910fd
+      shows: TEMPLATE.yaml で定義、codifier から名指し
+    - file: skills/codifier/TEMPLATE.yaml
+    - file: skills/codifier/SKILL.md
+
+- id: key-grounds
+  statement: '`grounds` は references と implementation を持つ根拠の欄'
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - name-articles-yaml
+    implementation:
+    - commit: 58910fd
+      shows: TEMPLATE.yaml で定義、codifier と disjoint から名指し
+    - file: skills/codifier/TEMPLATE.yaml
+    - file: skills/codifier/SKILL.md
+    - file: skills/codifier-disjoint/SKILL.md
+
+- id: key-id
+  statement: '`id` は条項を指す英語 kebab-case の名で、一度付けたら変えない'
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - name-articles-yaml
+    implementation:
+    - commit: 58910fd
+      shows: TEMPLATE.yaml で定義、codifier と disjoint から名指し
+    - file: skills/codifier/TEMPLATE.yaml
+    - file: skills/codifier/SKILL.md
+    - file: skills/codifier-disjoint/SKILL.md
+
+- id: key-overturned
+  statement: '`overturned` は覆った内容を元の欄とともに残す欄'
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - name-articles-yaml
+    - overturned-text-is-kept
+    implementation:
+    - commit: 58910fd
+      shows: TEMPLATE.yaml で定義、codifier から名指し
+    - file: skills/codifier/TEMPLATE.yaml
+    - file: skills/codifier/SKILL.md
+
+- id: key-statement
+  statement: '`statement` は条項が決めたことを一行で述べる欄'
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - name-articles-yaml
+    implementation:
+    - commit: 58910fd
+      shows: TEMPLATE.yaml で定義、disjoint から名指し
+    - file: skills/codifier/TEMPLATE.yaml
+    - file: skills/codifier-disjoint/SKILL.md
+
+- id: key-timecode
+  statement: '`timecode` は条項が確定した時刻の欄'
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - name-articles-yaml
+    - timecode-is-commit-time
+    implementation:
+    - commit: 58910fd
+      shows: TEMPLATE.yaml で定義、codifier と disjoint から名指し
+    - file: skills/codifier/TEMPLATE.yaml
+    - file: skills/codifier/SKILL.md
+    - file: skills/codifier-disjoint/SKILL.md
+
+- id: merge-into-the-earlier
+  statement: 重複は timecode の小さい先発に統合し、並び順で判定しない
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - statement-alone-is-compared
+    - timecode-is-commit-time
+    implementation:
+    - commit: c580608
+      shows: 導入
+    - commit: 58910fd
+      shows: 行順から並び順へ言い換えても規則は不変
+    - file: skills/codifier-disjoint/SKILL.md
+
+- id: name-articles-yaml
+  statement: '`articles.yaml` は全条項を持つ原本の名'
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: principle
+  rationale:
+  - 全てのキーと頁の生成がこの一本を指す。
+  - 原本と索引を兼ねるので、名が変われば全ての読み手が壊れる。
+  grounds:
+    references:
+    - single-writer
+    implementation:
+    - commit: 58910fd
+      shows: disjoint から名指し
+    - file: skills/codifier/SKILL.md
+    - file: skills/codifier-disjoint/SKILL.md
+
+- id: name-codifier-collect
+  statement: '`codifier-collect` は履歴とコードから条項を拾うワーカーの名'
+  timecode: '2026-09-03T14:12:11+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - two-entries
+    implementation:
+    - commit: c580608
+      shows: codifier の Order から名指し
+    - file: skills/codifier-collect/SKILL.md
+    - file: skills/codifier/SKILL.md
+
+- id: name-codifier-disjoint
+  statement: '`codifier-disjoint` は重複を見つけて統合を指示するワーカーの名'
+  timecode: '2026-09-03T14:12:11+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - statement-alone-is-compared
+    implementation:
+    - commit: c580608
+      shows: codifier の Order から名指し
+    - file: skills/codifier-disjoint/SKILL.md
+    - file: skills/codifier/SKILL.md
+
+- id: name-index-html
+  statement: '`index.html` は articles.yaml から生成する人向けの頁の名'
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - name-articles-yaml
+    implementation:
+    - commit: 58910fd
+      shows: disjoint から名指し
+    - file: skills/codifier/SKILL.md
+    - file: skills/codifier-disjoint/SKILL.md
+
+- id: naming-is-per-name
+  statement: 命名は名前ごとに一件拾い、規則に畳まない
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - sieve-is-naming-from-outside
+    - granularity-from-in-degree
+    implementation:
+    - commit: 75d416c
+      shows: 導入
+    - file: skills/codifier-collect/SKILL.md
+
+- id: neighbourhood-hops
+  statement: 近傍は外向き3ホップ・内向き1ホップとし、粒度で変えない
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - granularity-from-in-degree
+    implementation:
+    - commit: c580608
+      shows: graph に導入
+    - commit: b579155
+      shows: TEMPLATE.html の定数へ移る
+    - file: skills/codifier/TEMPLATE.html
+
+- id: output-path-is-fixed
+  statement: 出力先は docs/codifier/ に固定し、差し替えを受け付けない
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - single-writer
+    implementation:
+    - commit: c580608
+      shows: 導入
+    - commit: 617a3e3
+      shows: 周囲が二度変わっても不変
+    - file: skills/codifier/SKILL.md
+
+- id: overturned-text-is-kept
+  statement: 覆った内容は消さずに残し、生きた内容が無くなれば条項ごと消す
+  timecode: '2026-09-03T14:12:11+09:00'
+  granularity: convention
+  rationale:
+  - 改名の扱いと参照の落とし方は、覆った内容が残ることを前提にする。
+  grounds:
+    references: []
+    implementation:
+    - commit: c580608
+      shows: graph と TEMPLATE の両方に同じ規則
+    - commit: 58910fd
+      shows: 打ち消し線から overturned へ形が変わっても規則は不変
+    - file: skills/codifier/SKILL.md
+    - file: skills/codifier/TEMPLATE.yaml
+
+- id: passed-over-is-reported
+  statement: 見送った候補は、欠けた徴候とともに必ず返す
+  timecode: '2026-09-10T14:58:47+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - four-signs
+    implementation:
+    - commit: c580608
+      shows: 導入
+    - commit: 75d416c
+      shows: 名指しの無い定義にも広げる
+    - file: skills/codifier-collect/SKILL.md
+
+- id: placeholder-articles-as-json
+  statement: '`ARTICLES_AS_JSON` は TEMPLATE.html に articles.yaml を流し込む位置の名'
+  timecode: '2026-12-09T15:09:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - name-index-html
+    implementation:
+    - commit: b579155
+      shows: TEMPLATE.html で定義、codifier から名指し
+    - file: skills/codifier/TEMPLATE.html
+    - file: skills/codifier/SKILL.md
+
+- id: reference-is-not-duplication
+  statement: 参照し合うことは重複ではない
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - statement-alone-is-compared
+    implementation:
+    - commit: c580608
+      shows: 導入
+    - file: skills/codifier-disjoint/SKILL.md
+
+- id: removal-does-not-cascade
+  statement: 消えた条項への参照は一本だけ落とし、連鎖させない
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - overturned-text-is-kept
+    implementation:
+    - commit: c580608
+      shows: graph に導入
+    - commit: 58910fd
+      shows: codifier にも同じ規則
+    - file: skills/codifier/SKILL.md
+
+- id: rename-is-an-overturn
+  statement: 公開識別子の改名は覆りとして扱い、statement を静かに書き換えない
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - naming-is-per-name
+    - overturned-text-is-kept
+    implementation:
+    - commit: 75d416c
+      shows: collect に導入
+    - commit: 58910fd
+      shows: codifier にも同じ規則
+    - file: skills/codifier-collect/SKILL.md
+    - file: skills/codifier/SKILL.md
+
+- id: scan-range-is-named
+  statement: 走査範囲は利用者が名指しし、リポジトリ全体を自ら取らない
+  timecode: '2026-09-03T14:12:11+09:00'
+  granularity: choice
+  grounds:
+    references: []
+    implementation:
+    - commit: c580608
+      shows: codifier と collect の両方に同じ規則
+    - file: skills/codifier/SKILL.md
+    - file: skills/codifier-collect/SKILL.md
+
+- id: sieve-is-naming-from-outside
+  statement: 定義は定義スコープの外から名指しされたときだけ拾い、文書の言及と可視性では判定しない
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - two-entries
+    implementation:
+    - commit: 75d416c
+      shows: 導入
+    - file: skills/codifier-collect/SKILL.md
+
+- id: single-writer
+  statement: docs/codifier/ に書くのは codifier だけで、ワーカーは書く内容を返すだけにする
+  timecode: '2026-09-03T14:12:11+09:00'
+  granularity: convention
+  rationale:
+  - 出力先の固定、循環時の停止、articles.yaml の扱いがすべてこの一点で守られる。
+  grounds:
+    references: []
+    implementation:
+    - commit: c580608
+      shows: 四本すべてに never write、書き込みは codifier に集約
+    - file: skills/codifier/SKILL.md
+    - file: skills/codifier-collect/SKILL.md
+    - file: skills/codifier-disjoint/SKILL.md
+
+- id: statement-alone-is-compared
+  statement: 重複は statement だけで比べ、片方を覆してももう片方が同じことを言うなら重複とする
+  timecode: '2026-12-09T13:22:06+09:00'
+  granularity: convention
+  rationale:
+  - 重複の判定、参照の扱い、先発への統合がこの一欄の比較に拠る。
+  grounds:
+    references: []
+    implementation:
+    - commit: c580608
+      shows: 導入
+    - file: skills/codifier-disjoint/SKILL.md
+
+- id: stop-on-unsettled-gap
+  statement: 条項が決めていないものに当たったら、書かずに欠けているものを言う
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: choice
+  grounds:
+    references: []
+    implementation:
+    - commit: c580608
+      shows: 導入
+    - file: skills/codifier/SKILL.md
+
+- id: three-granularities
+  statement: 粒度は choice・convention・principle の三つで、上がるほど rationale が増える
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: convention
+  rationale:
+  - 粒度の欄と、粒度をまたぐ参照の扱いがこの三段を前提にする。
+  grounds:
+    references:
+    - granularity-from-in-degree
+    implementation:
+    - commit: c580608
+      shows: 導入
+    - file: skills/codifier/SKILL.md
+    - file: skills/codifier/TEMPLATE.yaml
+
+- id: thresholds-in-config
+  statement: 粒度の閾値は config.json から読むだけで、書き換えない
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: choice
+  grounds:
+    references:
+    - granularity-from-in-degree
+    implementation:
+    - commit: c580608
+      shows: 導入
+    - file: skills/codifier/SKILL.md
+
+- id: timecode-is-commit-time
+  statement: timecode は条項が確定したコミットの時刻で、実行時刻を打たない
+  timecode: '2026-09-03T14:12:11+09:00'
+  granularity: convention
+  rationale:
+  - 先発の判定と、同じ範囲を二度集めて同じ結果になることの両方がこの値に拠る。
+  grounds:
+    references: []
+    implementation:
+    - commit: c580608
+      shows: collect・codifier・TEMPLATE の三箇所に同じ規則
+    - file: skills/codifier/SKILL.md
+    - file: skills/codifier-collect/SKILL.md
+    - file: skills/codifier/TEMPLATE.yaml
+
+- id: two-entries
+  statement: 入口は履歴とコードの二つで、混ぜない
+  timecode: '2026-09-10T15:51:09+09:00'
+  granularity: principle
+  rationale:
+  - 四つの徴候、名指しの篩、件数の分け方はどちらの入口かで規則が分かれる。
+  - 混ぜると、捨てた案を持たない definition に徴候を求めて取りこぼす。
+  grounds:
+    references:
+    - collected-unit-is-article
+    implementation:
+    - commit: 75d416c
+      shows: sign と definition の二入口
+    - commit: 617a3e3
+      shows: history と code に改めて止まる
+    - file: skills/codifier-collect/SKILL.md
+  overturned:
+  - field: statement
+    text: コードと履歴の両方を一つの入口として読む
+    timecode: '2026-09-03T14:12:11+09:00'
+
+- id: write-in-project-language
+  statement: 文はプロジェクトの既存文書の言語で書き、キーと id は英語にする
+  timecode: '2026-09-03T14:12:11+09:00'
+  granularity: choice
+  grounds:
+    references: []
+    implementation:
+    - commit: c580608
+      shows: 全スキルの Language 節
+    - file: skills/codifier/SKILL.md
+    - file: skills/codifier-collect/SKILL.md
+    - file: skills/codifier-disjoint/SKILL.md
+

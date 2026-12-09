@@ -1,0 +1,380 @@
+<!doctype html>
+<!--
+    Generated from articles.yaml on every run. Never edit by hand.
+
+    Fill in exactly two placeholders and copy everything else as it stands:
+      ja               the language the statements are written in
+      [{"id": "collect-without-asking", "statement": "範囲が決まったら誰にも問わず最後まで集める", "timecode": "2026-09-10T14:58:47+09:00", "granularity": "choice", "grounds": {"references": ["scan-range-is-named", "four-signs"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "collected-unit-is-article", "statement": "集める単位は article とし、捨てた案を持つものを decision、持たないものを definition とする", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": [], "implementation": [{"commit": "31a9a01", "shows": "decision を article の下位に置く"}, {"commit": "617a3e3", "shows": "sign の呼び名を article に揃えて止まる"}, {"file": "skills/codifier-collect/SKILL.md"}]}, "overturned": [{"field": "statement", "text": "集める単位は decision とする", "timecode": "2026-09-03T14:12:11+09:00"}, {"field": "statement", "text": "sign と definition を二つの入口として並べる", "timecode": "2026-09-08T11:30:40+09:00"}]}, {"id": "counts-split-by-entry", "statement": "件数は入口ごとに分けて返し、合計の一つにしない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["two-entries"], "implementation": [{"commit": "75d416c", "shows": "導入"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "crossing-granularity-is-allowed", "statement": "粒度をまたぐ参照を拒まない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["three-granularities"], "implementation": [{"commit": "c580608", "shows": "graph に導入"}, {"commit": "b579155", "shows": "codifier へ移る"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "cycle-stops-the-run", "statement": "参照に循環があれば報告して何も書かない", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "choice", "grounds": {"references": ["single-writer"], "implementation": [{"commit": "c580608", "shows": "codifier と graph の両方に同じ規則"}, {"commit": "b579155", "shows": "graph から codifier へ移る"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "four-signs", "statement": "履歴の徴候は repetition・convergence・reversion・stillness の四つで、五つ目を足さない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "convention", "rationale": ["自発的な収集と見送りの報告は、この四つの有無だけを判断にする。"], "grounds": {"references": ["two-entries"], "implementation": [{"commit": "c580608", "shows": "四つの徴候"}, {"commit": "75d416c", "shows": "五つ目を足さないと明記"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "granularity-from-in-degree", "statement": "粒度は被参照数から数え、誰も宣言しない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "principle", "rationale": ["閾値、三段、不可逆、近傍の上限、命名の昇格がすべて被参照数を前提にする。", "数えれば誰でも同じ答えになるので、粒度をめぐる議論が起きない。"], "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "escalate に導入"}, {"commit": "b579155", "shows": "codifier へ移る"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "granularity-only-goes-up", "statement": "粒度は上がるだけで下げない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["granularity-from-in-degree"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "key-granularity", "statement": "`granularity` は条項の粒度の欄", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml", "three-granularities"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、codifier から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "key-grounds", "statement": "`grounds` は references と implementation を持つ根拠の欄", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、codifier と disjoint から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "key-id", "statement": "`id` は条項を指す英語 kebab-case の名で、一度付けたら変えない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、codifier と disjoint から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "key-overturned", "statement": "`overturned` は覆った内容を元の欄とともに残す欄", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml", "overturned-text-is-kept"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、codifier から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "key-statement", "statement": "`statement` は条項が決めたことを一行で述べる欄", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、disjoint から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "key-timecode", "statement": "`timecode` は条項が確定した時刻の欄", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml", "timecode-is-commit-time"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、codifier と disjoint から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "merge-into-the-earlier", "statement": "重複は timecode の小さい先発に統合し、並び順で判定しない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["statement-alone-is-compared", "timecode-is-commit-time"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"commit": "58910fd", "shows": "行順から並び順へ言い換えても規則は不変"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "name-articles-yaml", "statement": "`articles.yaml` は全条項を持つ原本の名", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "principle", "rationale": ["全てのキーと頁の生成がこの一本を指す。", "原本と索引を兼ねるので、名が変われば全ての読み手が壊れる。"], "grounds": {"references": ["single-writer"], "implementation": [{"commit": "58910fd", "shows": "disjoint から名指し"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "name-codifier-collect", "statement": "`codifier-collect` は履歴とコードから条項を拾うワーカーの名", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "choice", "grounds": {"references": ["two-entries"], "implementation": [{"commit": "c580608", "shows": "codifier の Order から名指し"}, {"file": "skills/codifier-collect/SKILL.md"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "name-codifier-disjoint", "statement": "`codifier-disjoint` は重複を見つけて統合を指示するワーカーの名", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "choice", "grounds": {"references": ["statement-alone-is-compared"], "implementation": [{"commit": "c580608", "shows": "codifier の Order から名指し"}, {"file": "skills/codifier-disjoint/SKILL.md"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "name-index-html", "statement": "`index.html` は articles.yaml から生成する人向けの頁の名", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml"], "implementation": [{"commit": "58910fd", "shows": "disjoint から名指し"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "naming-is-per-name", "statement": "命名は名前ごとに一件拾い、規則に畳まない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["sieve-is-naming-from-outside", "granularity-from-in-degree"], "implementation": [{"commit": "75d416c", "shows": "導入"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "neighbourhood-hops", "statement": "近傍は外向き3ホップ・内向き1ホップとし、粒度で変えない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["granularity-from-in-degree"], "implementation": [{"commit": "c580608", "shows": "graph に導入"}, {"commit": "b579155", "shows": "TEMPLATE.html の定数へ移る"}, {"file": "skills/codifier/TEMPLATE.html"}]}}, {"id": "output-path-is-fixed", "statement": "出力先は docs/codifier/ に固定し、差し替えを受け付けない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["single-writer"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"commit": "617a3e3", "shows": "周囲が二度変わっても不変"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "overturned-text-is-kept", "statement": "覆った内容は消さずに残し、生きた内容が無くなれば条項ごと消す", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "convention", "rationale": ["改名の扱いと参照の落とし方は、覆った内容が残ることを前提にする。"], "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "graph と TEMPLATE の両方に同じ規則"}, {"commit": "58910fd", "shows": "打ち消し線から overturned へ形が変わっても規則は不変"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier/TEMPLATE.yaml"}]}}, {"id": "passed-over-is-reported", "statement": "見送った候補は、欠けた徴候とともに必ず返す", "timecode": "2026-09-10T14:58:47+09:00", "granularity": "choice", "grounds": {"references": ["four-signs"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"commit": "75d416c", "shows": "名指しの無い定義にも広げる"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "placeholder-articles-as-json", "statement": "`ARTICLES_AS_JSON` は TEMPLATE.html に articles.yaml を流し込む位置の名", "timecode": "2026-12-09T15:09:06+09:00", "granularity": "choice", "grounds": {"references": ["name-index-html"], "implementation": [{"commit": "b579155", "shows": "TEMPLATE.html で定義、codifier から名指し"}, {"file": "skills/codifier/TEMPLATE.html"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "reference-is-not-duplication", "statement": "参照し合うことは重複ではない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["statement-alone-is-compared"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "removal-does-not-cascade", "statement": "消えた条項への参照は一本だけ落とし、連鎖させない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["overturned-text-is-kept"], "implementation": [{"commit": "c580608", "shows": "graph に導入"}, {"commit": "58910fd", "shows": "codifier にも同じ規則"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "rename-is-an-overturn", "statement": "公開識別子の改名は覆りとして扱い、statement を静かに書き換えない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["naming-is-per-name", "overturned-text-is-kept"], "implementation": [{"commit": "75d416c", "shows": "collect に導入"}, {"commit": "58910fd", "shows": "codifier にも同じ規則"}, {"file": "skills/codifier-collect/SKILL.md"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "scan-range-is-named", "statement": "走査範囲は利用者が名指しし、リポジトリ全体を自ら取らない", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "choice", "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "codifier と collect の両方に同じ規則"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "sieve-is-naming-from-outside", "statement": "定義は定義スコープの外から名指しされたときだけ拾い、文書の言及と可視性では判定しない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["two-entries"], "implementation": [{"commit": "75d416c", "shows": "導入"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "single-writer", "statement": "docs/codifier/ に書くのは codifier だけで、ワーカーは書く内容を返すだけにする", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "convention", "rationale": ["出力先の固定、循環時の停止、articles.yaml の扱いがすべてこの一点で守られる。"], "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "四本すべてに never write、書き込みは codifier に集約"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-collect/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "statement-alone-is-compared", "statement": "重複は statement だけで比べ、片方を覆してももう片方が同じことを言うなら重複とする", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "convention", "rationale": ["重複の判定、参照の扱い、先発への統合がこの一欄の比較に拠る。"], "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "stop-on-unsettled-gap", "statement": "条項が決めていないものに当たったら、書かずに欠けているものを言う", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "three-granularities", "statement": "粒度は choice・convention・principle の三つで、上がるほど rationale が増える", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "convention", "rationale": ["粒度の欄と、粒度をまたぐ参照の扱いがこの三段を前提にする。"], "grounds": {"references": ["granularity-from-in-degree"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier/TEMPLATE.yaml"}]}}, {"id": "thresholds-in-config", "statement": "粒度の閾値は config.json から読むだけで、書き換えない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["granularity-from-in-degree"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "timecode-is-commit-time", "statement": "timecode は条項が確定したコミットの時刻で、実行時刻を打たない", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "convention", "rationale": ["先発の判定と、同じ範囲を二度集めて同じ結果になることの両方がこの値に拠る。"], "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "collect・codifier・TEMPLATE の三箇所に同じ規則"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-collect/SKILL.md"}, {"file": "skills/codifier/TEMPLATE.yaml"}]}}, {"id": "two-entries", "statement": "入口は履歴とコードの二つで、混ぜない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "principle", "rationale": ["四つの徴候、名指しの篩、件数の分け方はどちらの入口かで規則が分かれる。", "混ぜると、捨てた案を持たない definition に徴候を求めて取りこぼす。"], "grounds": {"references": ["collected-unit-is-article"], "implementation": [{"commit": "75d416c", "shows": "sign と definition の二入口"}, {"commit": "617a3e3", "shows": "history と code に改めて止まる"}, {"file": "skills/codifier-collect/SKILL.md"}]}, "overturned": [{"field": "statement", "text": "コードと履歴の両方を一つの入口として読む", "timecode": "2026-09-03T14:12:11+09:00"}]}, {"id": "write-in-project-language", "statement": "文はプロジェクトの既存文書の言語で書き、キーと id は英語にする", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "choice", "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "全スキルの Language 節"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-collect/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}]   articles.yaml converted to a JSON array, keys unchanged
+
+    The page lays the articles out itself. Do not compute positions, and do not
+    add markup per article. Single file, no external resources.
+
+    UI labels are one word each, never a sentence.
+-->
+<html lang="LANG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>codifier</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font: 14px/1.6 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; color: #24262b; display: flex; }
+
+  .canvas {
+    position: relative; flex: 1; overflow: hidden; cursor: grab;
+    background: #fafaf8 radial-gradient(#d9d9d3 1px, transparent 1px) 0 0 / 20px 20px;
+  }
+  .canvas.panning { cursor: grabbing; }
+  .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .world svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .tools { position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; z-index: 5; }
+  .tools button, .tools input {
+    font: inherit; font-size: 12px; border: 1px solid #d8d8d2; background: #fff;
+    border-radius: 6px; padding: 5px 9px; color: inherit;
+  }
+  .tools button { cursor: pointer; }
+  .tools input { width: 180px; }
+
+  .card {
+    position: absolute; width: 210px; background: #fff; border: 1px solid #d0d0ca;
+    border-radius: 8px; padding: 9px 11px 9px 15px; cursor: pointer; user-select: none;
+    box-shadow: 0 1px 2px #0000000d; transition: opacity .2s, box-shadow .2s, border-color .2s;
+  }
+  .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; border-radius: 8px 0 0 8px; background: var(--g); }
+  .card .st { font-size: 13px; line-height: 1.45; font-weight: 600; }
+  .card .ov { font-size: 11.5px; color: #9a9ca2; text-decoration: line-through; margin-top: 3px; }
+  .card .ft { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font: 10.5px ui-monospace, Menlo, monospace; color: #8a8c92; }
+  .card .gr { color: var(--g); font-weight: 700; }
+  .card.dim { opacity: .18; }
+  .card.sel { border-color: #24262b; box-shadow: 0 0 0 2px #24262b22, 0 6px 18px #0000001a; }
+
+  .edge { fill: none; stroke: #9da0a8; stroke-width: 1.4; transition: opacity .2s; }
+  .edge.out { stroke: #2f6fd6; stroke-width: 2; }
+  .edge.in { stroke: #c2410c; stroke-width: 2; }
+  .edge.dim { opacity: .12; }
+
+  aside {
+    width: 300px; border-left: 1px solid #ececea; background: #fff; padding: 16px; overflow: auto;
+    font-size: 12.5px; line-height: 1.65;
+  }
+  aside h2 { font-size: 15px; margin-bottom: 4px; }
+  aside h3 { font-size: 11px; color: #7c7e85; letter-spacing: .05em; margin: 14px 0 3px; }
+  aside .mono, aside code { font: 11px ui-monospace, Menlo, monospace; color: #7c7e85; }
+  aside ul { padding-left: 16px; }
+  aside del { color: #9a9ca2; }
+  aside a { color: #2f6fd6; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<main class="canvas">
+  <div class="tools">
+    <button data-act="fit">Fit</button>
+    <input data-act="filter" placeholder="Filter" type="search">
+  </div>
+  <div class="world"></div>
+</main>
+<aside></aside>
+
+<script type="application/json" id="articles">
+[{"id": "collect-without-asking", "statement": "範囲が決まったら誰にも問わず最後まで集める", "timecode": "2026-09-10T14:58:47+09:00", "granularity": "choice", "grounds": {"references": ["scan-range-is-named", "four-signs"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "collected-unit-is-article", "statement": "集める単位は article とし、捨てた案を持つものを decision、持たないものを definition とする", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": [], "implementation": [{"commit": "31a9a01", "shows": "decision を article の下位に置く"}, {"commit": "617a3e3", "shows": "sign の呼び名を article に揃えて止まる"}, {"file": "skills/codifier-collect/SKILL.md"}]}, "overturned": [{"field": "statement", "text": "集める単位は decision とする", "timecode": "2026-09-03T14:12:11+09:00"}, {"field": "statement", "text": "sign と definition を二つの入口として並べる", "timecode": "2026-09-08T11:30:40+09:00"}]}, {"id": "counts-split-by-entry", "statement": "件数は入口ごとに分けて返し、合計の一つにしない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["two-entries"], "implementation": [{"commit": "75d416c", "shows": "導入"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "crossing-granularity-is-allowed", "statement": "粒度をまたぐ参照を拒まない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["three-granularities"], "implementation": [{"commit": "c580608", "shows": "graph に導入"}, {"commit": "b579155", "shows": "codifier へ移る"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "cycle-stops-the-run", "statement": "参照に循環があれば報告して何も書かない", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "choice", "grounds": {"references": ["single-writer"], "implementation": [{"commit": "c580608", "shows": "codifier と graph の両方に同じ規則"}, {"commit": "b579155", "shows": "graph から codifier へ移る"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "four-signs", "statement": "履歴の徴候は repetition・convergence・reversion・stillness の四つで、五つ目を足さない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "convention", "rationale": ["自発的な収集と見送りの報告は、この四つの有無だけを判断にする。"], "grounds": {"references": ["two-entries"], "implementation": [{"commit": "c580608", "shows": "四つの徴候"}, {"commit": "75d416c", "shows": "五つ目を足さないと明記"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "granularity-from-in-degree", "statement": "粒度は被参照数から数え、誰も宣言しない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "principle", "rationale": ["閾値、三段、不可逆、近傍の上限、命名の昇格がすべて被参照数を前提にする。", "数えれば誰でも同じ答えになるので、粒度をめぐる議論が起きない。"], "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "escalate に導入"}, {"commit": "b579155", "shows": "codifier へ移る"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "granularity-only-goes-up", "statement": "粒度は上がるだけで下げない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["granularity-from-in-degree"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "key-granularity", "statement": "`granularity` は条項の粒度の欄", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml", "three-granularities"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、codifier から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "key-grounds", "statement": "`grounds` は references と implementation を持つ根拠の欄", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、codifier と disjoint から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "key-id", "statement": "`id` は条項を指す英語 kebab-case の名で、一度付けたら変えない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、codifier と disjoint から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "key-overturned", "statement": "`overturned` は覆った内容を元の欄とともに残す欄", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml", "overturned-text-is-kept"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、codifier から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "key-statement", "statement": "`statement` は条項が決めたことを一行で述べる欄", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、disjoint から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "key-timecode", "statement": "`timecode` は条項が確定した時刻の欄", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml", "timecode-is-commit-time"], "implementation": [{"commit": "58910fd", "shows": "TEMPLATE.yaml で定義、codifier と disjoint から名指し"}, {"file": "skills/codifier/TEMPLATE.yaml"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "merge-into-the-earlier", "statement": "重複は timecode の小さい先発に統合し、並び順で判定しない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["statement-alone-is-compared", "timecode-is-commit-time"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"commit": "58910fd", "shows": "行順から並び順へ言い換えても規則は不変"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "name-articles-yaml", "statement": "`articles.yaml` は全条項を持つ原本の名", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "principle", "rationale": ["全てのキーと頁の生成がこの一本を指す。", "原本と索引を兼ねるので、名が変われば全ての読み手が壊れる。"], "grounds": {"references": ["single-writer"], "implementation": [{"commit": "58910fd", "shows": "disjoint から名指し"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "name-codifier-collect", "statement": "`codifier-collect` は履歴とコードから条項を拾うワーカーの名", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "choice", "grounds": {"references": ["two-entries"], "implementation": [{"commit": "c580608", "shows": "codifier の Order から名指し"}, {"file": "skills/codifier-collect/SKILL.md"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "name-codifier-disjoint", "statement": "`codifier-disjoint` は重複を見つけて統合を指示するワーカーの名", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "choice", "grounds": {"references": ["statement-alone-is-compared"], "implementation": [{"commit": "c580608", "shows": "codifier の Order から名指し"}, {"file": "skills/codifier-disjoint/SKILL.md"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "name-index-html", "statement": "`index.html` は articles.yaml から生成する人向けの頁の名", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["name-articles-yaml"], "implementation": [{"commit": "58910fd", "shows": "disjoint から名指し"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "naming-is-per-name", "statement": "命名は名前ごとに一件拾い、規則に畳まない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["sieve-is-naming-from-outside", "granularity-from-in-degree"], "implementation": [{"commit": "75d416c", "shows": "導入"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "neighbourhood-hops", "statement": "近傍は外向き3ホップ・内向き1ホップとし、粒度で変えない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["granularity-from-in-degree"], "implementation": [{"commit": "c580608", "shows": "graph に導入"}, {"commit": "b579155", "shows": "TEMPLATE.html の定数へ移る"}, {"file": "skills/codifier/TEMPLATE.html"}]}}, {"id": "output-path-is-fixed", "statement": "出力先は docs/codifier/ に固定し、差し替えを受け付けない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["single-writer"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"commit": "617a3e3", "shows": "周囲が二度変わっても不変"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "overturned-text-is-kept", "statement": "覆った内容は消さずに残し、生きた内容が無くなれば条項ごと消す", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "convention", "rationale": ["改名の扱いと参照の落とし方は、覆った内容が残ることを前提にする。"], "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "graph と TEMPLATE の両方に同じ規則"}, {"commit": "58910fd", "shows": "打ち消し線から overturned へ形が変わっても規則は不変"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier/TEMPLATE.yaml"}]}}, {"id": "passed-over-is-reported", "statement": "見送った候補は、欠けた徴候とともに必ず返す", "timecode": "2026-09-10T14:58:47+09:00", "granularity": "choice", "grounds": {"references": ["four-signs"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"commit": "75d416c", "shows": "名指しの無い定義にも広げる"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "placeholder-articles-as-json", "statement": "`ARTICLES_AS_JSON` は TEMPLATE.html に articles.yaml を流し込む位置の名", "timecode": "2026-12-09T15:09:06+09:00", "granularity": "choice", "grounds": {"references": ["name-index-html"], "implementation": [{"commit": "b579155", "shows": "TEMPLATE.html で定義、codifier から名指し"}, {"file": "skills/codifier/TEMPLATE.html"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "reference-is-not-duplication", "statement": "参照し合うことは重複ではない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["statement-alone-is-compared"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "removal-does-not-cascade", "statement": "消えた条項への参照は一本だけ落とし、連鎖させない", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "choice", "grounds": {"references": ["overturned-text-is-kept"], "implementation": [{"commit": "c580608", "shows": "graph に導入"}, {"commit": "58910fd", "shows": "codifier にも同じ規則"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "rename-is-an-overturn", "statement": "公開識別子の改名は覆りとして扱い、statement を静かに書き換えない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["naming-is-per-name", "overturned-text-is-kept"], "implementation": [{"commit": "75d416c", "shows": "collect に導入"}, {"commit": "58910fd", "shows": "codifier にも同じ規則"}, {"file": "skills/codifier-collect/SKILL.md"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "scan-range-is-named", "statement": "走査範囲は利用者が名指しし、リポジトリ全体を自ら取らない", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "choice", "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "codifier と collect の両方に同じ規則"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "sieve-is-naming-from-outside", "statement": "定義は定義スコープの外から名指しされたときだけ拾い、文書の言及と可視性では判定しない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["two-entries"], "implementation": [{"commit": "75d416c", "shows": "導入"}, {"file": "skills/codifier-collect/SKILL.md"}]}}, {"id": "single-writer", "statement": "docs/codifier/ に書くのは codifier だけで、ワーカーは書く内容を返すだけにする", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "convention", "rationale": ["出力先の固定、循環時の停止、articles.yaml の扱いがすべてこの一点で守られる。"], "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "四本すべてに never write、書き込みは codifier に集約"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-collect/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "statement-alone-is-compared", "statement": "重複は statement だけで比べ、片方を覆してももう片方が同じことを言うなら重複とする", "timecode": "2026-12-09T13:22:06+09:00", "granularity": "convention", "rationale": ["重複の判定、参照の扱い、先発への統合がこの一欄の比較に拠る。"], "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}, {"id": "stop-on-unsettled-gap", "statement": "条項が決めていないものに当たったら、書かずに欠けているものを言う", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "three-granularities", "statement": "粒度は choice・convention・principle の三つで、上がるほど rationale が増える", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "convention", "rationale": ["粒度の欄と、粒度をまたぐ参照の扱いがこの三段を前提にする。"], "grounds": {"references": ["granularity-from-in-degree"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier/TEMPLATE.yaml"}]}}, {"id": "thresholds-in-config", "statement": "粒度の閾値は config.json から読むだけで、書き換えない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "choice", "grounds": {"references": ["granularity-from-in-degree"], "implementation": [{"commit": "c580608", "shows": "導入"}, {"file": "skills/codifier/SKILL.md"}]}}, {"id": "timecode-is-commit-time", "statement": "timecode は条項が確定したコミットの時刻で、実行時刻を打たない", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "convention", "rationale": ["先発の判定と、同じ範囲を二度集めて同じ結果になることの両方がこの値に拠る。"], "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "collect・codifier・TEMPLATE の三箇所に同じ規則"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-collect/SKILL.md"}, {"file": "skills/codifier/TEMPLATE.yaml"}]}}, {"id": "two-entries", "statement": "入口は履歴とコードの二つで、混ぜない", "timecode": "2026-09-10T15:51:09+09:00", "granularity": "principle", "rationale": ["四つの徴候、名指しの篩、件数の分け方はどちらの入口かで規則が分かれる。", "混ぜると、捨てた案を持たない definition に徴候を求めて取りこぼす。"], "grounds": {"references": ["collected-unit-is-article"], "implementation": [{"commit": "75d416c", "shows": "sign と definition の二入口"}, {"commit": "617a3e3", "shows": "history と code に改めて止まる"}, {"file": "skills/codifier-collect/SKILL.md"}]}, "overturned": [{"field": "statement", "text": "コードと履歴の両方を一つの入口として読む", "timecode": "2026-09-03T14:12:11+09:00"}]}, {"id": "write-in-project-language", "statement": "文はプロジェクトの既存文書の言語で書き、キーと id は英語にする", "timecode": "2026-09-03T14:12:11+09:00", "granularity": "choice", "grounds": {"references": [], "implementation": [{"commit": "c580608", "shows": "全スキルの Language 節"}, {"file": "skills/codifier/SKILL.md"}, {"file": "skills/codifier-collect/SKILL.md"}, {"file": "skills/codifier-disjoint/SKILL.md"}]}}]
+</script>
+
+<script>
+"use strict";
+const ARTICLES = JSON.parse(document.getElementById("articles").textContent);
+const BY = Object.fromEntries(ARTICLES.map(a => [a.id, a]));
+const refsOf = a => (a.grounds && a.grounds.references) || [];
+const implOf = a => (a.grounds && a.grounds.implementation) || [];
+const overturnedOf = (a, field) => (a.overturned || []).filter(o => o.field === field);
+const dependentsOf = id => ARTICLES.filter(a => refsOf(a).includes(id)).map(a => a.id);
+const COLOR = { principle: "#7c3aed", convention: "#2f6fd6", choice: "#8a8c92" };
+// Selecting a card lights outgoing 3 hops, incoming 1 hop, at every granularity.
+// In-degree is granularity: following incoming edges deep would make a principle
+// light the whole graph. Outgoing edges do not grow with granularity.
+const HOPS_OUT = 3, HOPS_IN = 1;
+const CARD_W = 210, GAP_X = 50, GAP_Y = 80, GAP_COMPONENT = 140;
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const canvas = document.querySelector(".canvas");
+const world = document.querySelector(".world");
+const aside = document.querySelector("aside");
+const svgNS = "http://www.w3.org/2000/svg";
+const view = { x: 0, y: 0, s: 1 };
+const cards = {}, pos = {};
+let selected = null;
+
+// ---- edges layer ----
+const svg = document.createElementNS(svgNS, "svg");
+svg.innerHTML = ["", "out", "in"].map(k =>
+  `<marker id="ah${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">` +
+  `<path d="M0,0 L10,5 L0,10 z" fill="${k === "out" ? "#2f6fd6" : k === "in" ? "#c2410c" : "#9da0a8"}"/></marker>`
+).join("") + `<g class="edges"></g>`;
+world.appendChild(svg);
+const gEdges = svg.querySelector(".edges");
+
+// ---- cards ----
+for (const a of ARTICLES) {
+  const el = document.createElement("div");
+  el.className = "card";
+  el.style.setProperty("--g", COLOR[a.granularity] || COLOR.choice);
+  el.innerHTML = `<div class="st">${esc(a.statement)}</div>` +
+    overturnedOf(a, "statement").map(o => `<div class="ov">${esc(o.text)}</div>`).join("") +
+    `<div class="ft"><span>${esc(a.id)}</span><span class="gr">${esc(a.granularity)}</span></div>`;
+  el.addEventListener("click", e => { e.stopPropagation(); select(a.id, false); });
+  world.appendChild(el);
+  cards[a.id] = el;
+}
+
+// ---- layout ----
+// Articles with no reference in or out are kept off the graph: laid in a grid
+// below it, so they never widen a level. The rest is split into connected
+// components, each laid out in levels and set side by side.
+// Vertical position is dependency depth: resting on nothing puts an article at the
+// top; each other sits one level below the deepest article it rests on. The graph
+// is acyclic, so this terminates.
+const refsIn = id => refsOf(BY[id]).filter(r => BY[r]);
+const depth = {};
+const depthOf = id => depth[id] ?? (depth[id] = refsIn(id).length ? 1 + Math.max(...refsIn(id).map(depthOf)) : 0);
+ARTICLES.forEach(a => depthOf(a.id));
+const byId = (p, q) => p < q ? -1 : p > q ? 1 : 0;
+const linked = ARTICLES.map(a => a.id).filter(id => refsIn(id).length || dependentsOf(id).length).sort(byId);
+const loose = ARTICLES.map(a => a.id).filter(id => !linked.includes(id)).sort(byId);
+
+// Each level starts below the tallest card of the level above, across all
+// components, so a long statement never runs into the next level.
+const levelTop = [0];
+{
+  const tallest = [];
+  for (const id of linked) tallest[depth[id]] = Math.max(tallest[depth[id]] || 0, size(id).h);
+  for (let d = 1; d < tallest.length; d++) levelTop[d] = levelTop[d - 1] + (tallest[d - 1] || 0) + GAP_Y;
+}
+
+function components(ids) {
+  const seen = new Set(), out = [];
+  for (const id of ids) {
+    if (seen.has(id)) continue;
+    const comp = [], stack = [id];
+    seen.add(id);
+    while (stack.length) {
+      const n = stack.pop(); comp.push(n);
+      for (const m of [...refsIn(n), ...dependentsOf(n)]) if (!seen.has(m)) { seen.add(m); stack.push(m); }
+    }
+    out.push(comp.sort(byId));
+  }
+  return out.sort((p, q) => q.length - p.length || byId(p[0], q[0]));
+}
+
+// Lay one component out from x = 0; returns its width.
+function layoutComponent(comp) {
+  const levels = [];
+  comp.forEach(id => (levels[depth[id]] ||= []).push(id));
+  for (let d = 0; d < levels.length; d++) levels[d] ||= [];
+  const X = {};
+  const mean = xs => xs.reduce((s, x) => s + x, 0) / xs.length;
+  // place a level in its current order, each card as near its wish as spacing allows
+  const settle = (level, wish) => {
+    let prev = -Infinity;
+    for (const id of level) { X[id] = Math.max(wish(id), prev + CARD_W + GAP_X); prev = X[id]; }
+    const drift = mean(level.map(id => wish(id) - X[id]));
+    level.forEach(id => X[id] += drift);
+  };
+  levels[0].forEach((id, i) => X[id] = i * (CARD_W + GAP_X));
+  // alternate sweeps: order and place each level by the mean x of its neighbours
+  // in the level above (downward) or of its dependents (upward)
+  for (let pass = 0; pass < 6; pass++) {
+    const down = pass % 2 === 0;
+    const range = down ? [...levels.keys()].slice(1) : [...levels.keys()].reverse().slice(1);
+    for (const d of range) {
+      const level = levels[d];
+      const near = id => (down ? refsIn(id) : dependentsOf(id)).filter(n => n in X);
+      const wish = id => near(id).length ? mean(near(id).map(n => X[n])) : X[id] ?? 0;
+      level.sort((p, q) => wish(p) - wish(q) || byId(p, q));
+      settle(level, wish);
+    }
+  }
+  const xs = comp.map(id => X[id]), x0 = Math.min(...xs);
+  comp.forEach(id => place(id, X[id] - x0, levelTop[depth[id]]));
+  return Math.max(...xs) - x0 + CARD_W;
+}
+
+let cursor = 0, graphBottom = 0;
+for (const comp of components(linked)) {
+  const w = layoutComponent(comp);
+  comp.forEach(id => { place(id, pos[id].x + cursor, pos[id].y); graphBottom = Math.max(graphBottom, pos[id].y + size(id).h); });
+  cursor += w + GAP_COMPONENT;
+}
+// the loose grid: as wide as the graph, at least four columns
+const cols = Math.max(4, Math.floor((cursor - GAP_COMPONENT + GAP_X) / (CARD_W + GAP_X)) || 4);
+let rowTop = linked.length ? graphBottom + GAP_Y : 0;
+for (let i = 0; i < loose.length; i += cols) {
+  const row = loose.slice(i, i + cols);
+  row.forEach((id, j) => place(id, j * (CARD_W + GAP_X), rowTop));
+  rowTop += Math.max(...row.map(id => size(id).h)) + GAP_X;
+}
+
+function place(id, x, y) { pos[id] = { x, y }; cards[id].style.left = x + "px"; cards[id].style.top = y + "px"; }
+function size(id) { return { w: cards[id].offsetWidth, h: cards[id].offsetHeight }; }
+
+// ---- edges: citing (below) -> cited (above) ----
+// Each edge leaves the top of the citing card and enters the bottom of the cited
+// one. Ends sharing a card are spread along its edge in the order of their other
+// ends, so parallel references never share a point or a path.
+function drawEdges() {
+  gEdges.innerHTML = "";
+  const edges = [];
+  for (const a of ARTICLES) for (const r of refsIn(a.id)) edges.push({ from: a.id, to: r });
+  const centre = id => pos[id].x + size(id).w / 2;
+  const ports = (key, other) => {
+    const m = {};
+    for (const e of edges) (m[e[key]] ||= []).push(e);
+    for (const [id, list] of Object.entries(m)) {
+      list.sort((p, q) => centre(p[other]) - centre(q[other]));
+      const w = size(id).w;
+      list.forEach((e, i) => e[key + "X"] = pos[id].x + w * (i + 1) / (list.length + 1));
+    }
+  };
+  ports("from", "to");
+  ports("to", "from");
+  for (const e of edges) {
+    const sy = pos[e.from].y - 2, ey = pos[e.to].y + size(e.to).h + 8;
+    const bend = Math.max(40, (sy - ey) / 2);
+    const p = document.createElementNS(svgNS, "path");
+    p.setAttribute("d", `M${e.fromX},${sy} C${e.fromX},${sy - bend} ${e.toX},${ey + bend} ${e.toX},${ey}`);
+    p.setAttribute("class", "edge");
+    p.dataset.from = e.from; p.dataset.to = e.to;
+    gEdges.appendChild(p);
+  }
+  paint();
+}
+
+// ---- neighbourhood: outgoing HOPS_OUT, incoming HOPS_IN, same at every granularity ----
+function neighbourhood(id) {
+  const out = new Map([[id, 0]]);
+  let frontier = [id];
+  for (let h = 1; h <= HOPS_OUT; h++) {
+    const next = [];
+    for (const n of frontier) for (const r of refsOf(BY[n])) if (BY[r] && !out.has(r)) { out.set(r, h); next.push(r); }
+    frontier = next;
+  }
+  const inc = new Map();
+  frontier = [id];
+  for (let h = 1; h <= HOPS_IN; h++) {
+    const next = [];
+    for (const n of frontier) for (const d of dependentsOf(n)) if (!inc.has(d)) { inc.set(d, h); next.push(d); }
+    frontier = next;
+  }
+  return { out, inc };
+}
+
+function paint() {
+  const edges = gEdges.querySelectorAll(".edge");
+  const nb = selected && neighbourhood(selected);
+  for (const [id, c] of Object.entries(cards)) {
+    c.classList.toggle("sel", id === selected);
+    c.classList.toggle("dim", !!nb && !nb.out.has(id) && !nb.inc.has(id));
+  }
+  edges.forEach(e => {
+    const f = e.dataset.from, t = e.dataset.to;
+    const isOut = !!nb && nb.out.has(f) && nb.out.get(t) === nb.out.get(f) + 1;
+    const isIn = !!nb && nb.inc.has(f) && (t === selected || nb.inc.get(t) === nb.inc.get(f) - 1);
+    e.setAttribute("class", "edge" + (isOut ? " out" : isIn ? " in" : nb ? " dim" : ""));
+    e.setAttribute("marker-end", `url(#ah${isOut ? "out" : isIn ? "in" : ""})`);
+  });
+  if (filterInput.value) filter();
+}
+
+// ---- sidebar ----
+function link(id) { return `<li><a href="#${esc(id)}">${esc(BY[id] ? BY[id].statement : id)}</a></li>`; }
+function list(title, items) { return items.length ? `<h3>${title}</h3><ul>${items.join("")}</ul>` : ""; }
+function implItem(i) {
+  return i.commit ? `<li><code>${esc(i.commit)}</code> ${esc(i.shows || "")}</li>` : `<li><code>${esc(i.file)}</code></li>`;
+}
+function showDetail(id) {
+  if (!id) { aside.innerHTML = ""; return; }
+  const a = BY[id];
+  const del = o => `<li><del>${esc(o.text)}</del></li>`;
+  aside.innerHTML =
+    `<h2>${esc(a.statement)}</h2>` +
+    overturnedOf(a, "statement").map(o => `<div><del>${esc(o.text)}</del></div>`).join("") +
+    `<div class="mono">#${esc(a.id)} · <b style="color:${COLOR[a.granularity] || COLOR.choice}">${esc(a.granularity)}</b> · ${esc(a.timecode)}</div>` +
+    list("Rationale", [...(a.rationale || []).map(r => `<li>${esc(r)}</li>`), ...overturnedOf(a, "rationale").map(del)]) +
+    list("References", refsOf(a).map(link)) +
+    list("Dependents", dependentsOf(id).map(link)) +
+    list("Implementation", [...implOf(a).map(implItem), ...overturnedOf(a, "implementation").map(del)]);
+}
+
+// ---- selection follows #id ----
+function select(id, center) {
+  selected = id && BY[id] ? id : null;
+  paint(); showDetail(selected);
+  const url = location.pathname + location.search + (selected ? "#" + selected : "");
+  if (location.hash.slice(1) !== (selected || "")) history.replaceState(null, "", url);
+  if (center && selected) {
+    const r = canvas.getBoundingClientRect(), S = size(selected);
+    view.s = Math.max(view.s, 1);
+    view.x = r.width / 2 - (pos[selected].x + S.w / 2) * view.s;
+    view.y = r.height / 2 - (pos[selected].y + S.h / 2) * view.s;
+    apply();
+  }
+}
+aside.addEventListener("click", e => {
+  const a = e.target.closest("a[href^='#']");
+  if (a) { e.preventDefault(); select(decodeURIComponent(a.getAttribute("href").slice(1)), true); }
+});
+window.addEventListener("hashchange", () => select(decodeURIComponent(location.hash.slice(1)), true));
+
+// ---- pan, zoom, fit ----
+function apply() { world.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`; }
+function fit() {
+  const ids = Object.keys(pos);
+  if (!ids.length) return;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const id of ids) { const S = size(id); x0 = Math.min(x0, pos[id].x); y0 = Math.min(y0, pos[id].y); x1 = Math.max(x1, pos[id].x + S.w); y1 = Math.max(y1, pos[id].y + S.h); }
+  const r = canvas.getBoundingClientRect(), pad = 50, top = 40;
+  view.s = Math.min(1.2, (r.width - pad * 2) / (x1 - x0), (r.height - pad * 2 - top) / (y1 - y0));
+  view.x = (r.width - (x1 - x0) * view.s) / 2 - x0 * view.s;
+  view.y = top + (r.height - top - (y1 - y0) * view.s) / 2 - y0 * view.s;
+  apply();
+}
+let pan = null;
+canvas.addEventListener("pointerdown", e => {
+  if (e.target.closest(".card, .tools")) return;
+  pan = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false };
+  canvas.classList.add("panning"); canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove", e => {
+  if (!pan) return;
+  const dx = e.clientX - pan.x, dy = e.clientY - pan.y;
+  if (Math.abs(dx) + Math.abs(dy) > 3) pan.moved = true;
+  view.x = pan.vx + dx; view.y = pan.vy + dy; apply();
+});
+canvas.addEventListener("pointerup", () => {
+  if (pan && !pan.moved) select(null);
+  pan = null; canvas.classList.remove("panning");
+});
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  const s = Math.min(2.5, Math.max(0.2, view.s * Math.exp(-e.deltaY * 0.0015)));
+  view.x = mx - (mx - view.x) * (s / view.s); view.y = my - (my - view.y) * (s / view.s); view.s = s; apply();
+}, { passive: false });
+
+// ---- filter ----
+const filterInput = document.querySelector('[data-act="filter"]');
+function filter() {
+  const q = filterInput.value.trim().toLowerCase();
+  if (!q) { paint(); return; }
+  for (const a of ARTICLES) cards[a.id].classList.toggle("dim", !(a.id.includes(q) || a.statement.toLowerCase().includes(q)));
+}
+filterInput.addEventListener("input", filter);
+document.querySelector('[data-act="fit"]').addEventListener("click", fit);
+
+requestAnimationFrame(() => {
+  drawEdges(); fit();
+  if (location.hash) select(decodeURIComponent(location.hash.slice(1)), true);
+});
+</script>
+</body>
+</html>
