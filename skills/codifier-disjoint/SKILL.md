@@ -39,7 +39,7 @@ The rewriting runs one way only. Nothing that pointed at the earlier one is touc
 ## What this sets off
 
 The earlier one gains incoming references, so its in-degree rises. Granularity may
-follow. That is `codifier-escalate`'s work, not this one's - report the merge and
+follow. That is the writer's work, not this one's - report the merge and
 let the count be taken again.
 
 ## What comes back
