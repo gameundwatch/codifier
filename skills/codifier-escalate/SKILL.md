@@ -9,8 +9,8 @@ Granularity is counted, not declared. **Return instructions; never write.**
 
 ## What to read
 
-`docs/codifier/index.csv`, and `docs/codifier/config.json` when it exists.
-Count the `grounds` column: an article's in-degree is how many rows name it.
+`docs/codifier/articles.yaml`, and `docs/codifier/config.json` when it exists.
+Count `grounds.references`: an article's in-degree is how many entries name its id.
 
 ## The three steps
 
@@ -38,14 +38,14 @@ rationale already written stays written.
 
 ## What a raised step changes
 
-Add the rationale section, nothing else. Statement, timecode and grounds are
-untouched, and **the file does not move.** A path that changed with granularity
-would break every reference to it from outside.
+Add the `rationale` field and set `granularity`, nothing else. Statement,
+timecode and grounds are untouched, and **the id does not change.** An id that
+changed with granularity would break every reference to it, inside and outside.
 
 ## What comes back
 
 - the articles whose step rose, from what to what
-- for each, the section to add
+- for each, by id, the rationale to add
 
 ## Language
 

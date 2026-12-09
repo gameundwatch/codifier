@@ -75,10 +75,10 @@ more references, and granularity already holds that.
 ## Renaming
 
 A public identifier renamed after its naming article was raised is an overturn.
-Return it as one. **Never quietly rewrite the statement of an existing naming
-article** - rewriting loses the discarded option, and with it the fact that a
-rename happened at all. Past rename commits belong in the `Implementation` list
-under `Grounds`, and never raise granularity to earn a rationale field.
+Return it as one, naming the existing id. **Never quietly rewrite the statement of
+an existing naming article** - rewriting loses the discarded option, and with it the fact that a
+rename happened at all. Past rename commits belong in
+`grounds.implementation`, and never raise granularity to earn a rationale field.
 
 ## Do not ask
 
@@ -96,8 +96,8 @@ Collecting the same range on a different day must produce the same value.
 
 ## What comes back
 
-- the candidates, each with a statement, a timecode, and the commits it was read
-  from
+- the candidates, each with a proposed id (English kebab-case), a statement, a
+  timecode, and the commits it was read from
 - the counts, **split by entry** - how many decisions, how many definitions.
   Never a single combined number
 - what was passed over, each with which sign it lacked, or that nothing named it

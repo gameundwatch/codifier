@@ -1,0 +1,42 @@
+# docs/codifier/articles.yaml
+#
+# LARGE_SNAKE_CASE is a placeholder. Replace every one with content.
+# Keys are written as they stand. Entries are ordered by id; order means nothing.
+# Lists marked "repeat" hold as many entries as needed.
+
+- id: KEBAB_CASE_ID
+  # English, from the statement. Never changes once given.
+
+  statement: STATEMENT
+  # One line: what was decided, or what name is bound to what.
+  # Duplicate detection compares this field and nothing else.
+
+  timecode: ISO_8601
+  # When the article settled - the commit's time, never the time of writing.
+
+  granularity: choice
+  # choice | convention | principle. Counted from how many articles cite this one.
+  # Never chosen by hand, never goes down.
+
+  rationale:
+    - RATIONALE_LINE
+  # Omit the key entirely for choice. One line for convention, several for
+  # principle. Never removed once written.
+
+  grounds:
+    references:
+      - REFERENCED_ID
+      # repeat. Articles this one rests on: the outgoing edges.
+    implementation:
+      - commit: COMMIT_SHA
+        shows: WHAT_IT_SHOWS
+      - file: FILE_PATH
+      # repeat. The commits and files the article was read from.
+
+  overturned:
+    - field: statement | rationale | implementation
+      text: OVERTURNED_TEXT
+      timecode: ISO_8601
+      # repeat. Text moved here when overturned. It stays, so the change can be
+      # read. Omit the key while nothing is overturned. When no live text
+      # remains, the whole entry is deleted instead.

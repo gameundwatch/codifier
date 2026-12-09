@@ -9,8 +9,8 @@ Keep the graph readable and acyclic. **Return findings and diagrams; never write
 
 ## What to read
 
-`docs/codifier/index.csv`, and the settled set handed in. Build the edges from the
-`grounds` column: an edge runs from the citing article to the one it rests on.
+`docs/codifier/articles.yaml`, and the settled set handed in. Build the edges from
+`grounds.references`: an edge runs from the citing id to the id it rests on.
 
 ## Cycles
 
@@ -25,19 +25,21 @@ graph is a graph, not a ladder.
 
 ## Overturning
 
-- part of a file overturned: strike the line through. The line stays, so what
-  changed can still be read
-- every line overturned: the file goes. A file of nothing but struck-through lines
+- part of an article overturned: move that text into its `overturned` list. The
+  text stays, so what changed can still be read
+- nothing live left: the entry goes. An entry of nothing but overturned text
   sits among the live ones and reads as one of them
 
-When a file goes, find the `grounds` entries that name it and drop those lines.
+When an entry goes, find the `grounds.references` that name its id and drop them.
 **One line each, and it ends there.** The articles that cited it are not overturned
 and are not deleted - a deletion that cascaded would take the whole graph with it.
 
 ## Neighbourhood
 
-One diagram per article, held in that article's own file. There is no diagram of
-the whole graph anywhere.
+One diagram per article, as mermaid text, placed in that article's section of
+`index.html`. Never in `articles.yaml` - the data holds edges, not pictures. There
+is no diagram of the whole graph anywhere. Node ids are article ids, and each node
+links to `#<id>`.
 
 ```
 outgoing  three hops
@@ -52,7 +54,7 @@ do not vary the depth by granularity.
 ## What comes back
 
 - cycles, if any
-- the lines to strike, the files to delete, the grounds entries to drop
+- the text to move into `overturned`, the entries to delete, the references to drop
 - a neighbourhood diagram per article
 
 ## Language

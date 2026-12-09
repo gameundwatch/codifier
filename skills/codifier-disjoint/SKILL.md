@@ -10,12 +10,13 @@ never write.**
 
 ## What to read
 
-`docs/codifier/index.csv` and the candidates handed in. **Only the index.** Do not
-open the article files one by one - that is what the index exists to prevent.
+`docs/codifier/articles.yaml` and the candidates handed in. Read it once; it holds
+every article. **Never read `index.html`** - it is a view for people and may lag
+behind.
 
 ## What counts as duplication
 
-Compare the `statement` column. Two articles are duplicates when overturning one
+Compare the `statement` field. Two articles are duplicates when overturning one
 would leave the other saying the same thing.
 
 **A reference is not a duplication.** One article resting on another is evidence
@@ -24,13 +25,13 @@ articles that carry grounds.
 
 ## Direction of the merge
 
-The earlier one stays. Earlier means the smaller `timecode`, never the earlier row
-in the file - row order changes every time the index is rebuilt.
+The earlier one stays. Earlier means the smaller `timecode`, never the earlier entry
+in the file - entry order carries no meaning.
 
 ```
 1. the later one's grounds move to the earlier one
-2. grounds elsewhere that pointed at the later one now point at the earlier one
-3. the later one is gone
+2. `grounds.references` elsewhere naming the later id now name the earlier id
+3. the later one is gone; its id is not reused
 ```
 
 The rewriting runs one way only. Nothing that pointed at the earlier one is touched.
@@ -44,7 +45,7 @@ let the count be taken again.
 ## What comes back
 
 - the pairs found, and which of each is earlier
-- the grounds to move, and the grounds elsewhere to redirect
+- the grounds to move, and the references elsewhere to redirect, by id
 
 ## Language
 
